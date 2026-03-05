@@ -235,8 +235,7 @@ def build_windows() -> None:
         if output.exists():
             shutil.rmtree(output)
         output.mkdir(parents=True)
-        include = output / "include" if name == "windows-x64" else None
-        build_single(profile, output / "lib", include)
+        build_single(profile, output / "lib", output / "include")
     print("Windows build complete")
 
 
